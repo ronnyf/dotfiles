@@ -2,9 +2,22 @@
   "$schema": "https://opencode.ai/config.json",
   "providers": {
     "local-ai": {
+      "name": "Local LLM",
+      "package": "@opencode/ai/providers/openai-compatible",
       "settings": {
         "baseURL": "http://{env:LLM_HOST}/v1",
         "apiKey": "{env:LLM_API_KEY}",
+      },
+      "models": {
+        "Qwen3.8-Flash-Next-UD-IQ4_XS": {
+          "limit": { "context": 262144, "output": 32768 },
+        },
+        "Qwen3.8-27B-MLX-8bit": {},
+        "Qwen3.8-27B-MTP-8bit": {},
+        "Qwen3.8-27B-bf16": {},
+        "Qwen3.8-27B-MTP-bf16": {},
+        "Dagger-Qwen3.6-27B-MLX": {},
+        "gemma-4-31B-it-MLX-8bit": {},
       },
     },
   },
