@@ -20,6 +20,12 @@
         "gemma-4-31B-it-MLX-8bit": {},
       },
     },
+    "vllm": {
+      "settings": {
+        "baseURL": "http://{env:LLM_HOST}/v1",
+        "apiKey": "{env:LLM_API_KEY}",
+      },
+    },
   },
   "model": "local-ai/{env:LLM_MODEL}",
   "plugin": [
