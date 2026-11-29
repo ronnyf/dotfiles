@@ -59,7 +59,7 @@ ocm61() {
     return 1
   fi
   sleep 0.5
-  pw=$(ssh -o BatchMode=yes "$host" 'grep -o "\"password\"[[:space:]]*:[[:space:]]*\"[^\"]*\"" ~/.config/opencode/service.json 2>/dev/null | sed -e "s/^\"password\"[[:space:]]*:[[:space:]]*\"//" -e "s/\"$//")
+  pw=$(ssh -o BatchMode=yes "$host" 'cat ~/.config/opencode/service.json' | sed -n 's/.*"password"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p')
   if [[ -z "$pw" ]]; then
     print -u2 "ocm61: no service password found on $host (~/.config/opencode/service.json)"
     return 1
