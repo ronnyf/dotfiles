@@ -39,6 +39,6 @@ else
   alias updatecli='sudo pacman -Suy'
 fi
 alias chezmoi-clone-repos='bash ~/.dotfiles/.chezmoiscripts/run_once_before_install-external-repos.sh'
-alias ocm4='LLM_HOST="192.168.68.60:8000" LLM_API_KEY="sk-omlx-AWo09ESaRLiA0xrN1Zf8mwW7" LLM_MODEL="Qwen3.8-Flash-Next-UD-IQ4_XS" opencode'
-alias ocm5='LLM_HOST="192.168.68.61:8000" LLM_API_KEY="sk-lm-CS3y0LRZ:Jn7YXjwMyVXDRKCFE5S8" LLM_MODEL="Qwen3.8-27B-MLX-8bit" opencode'
+alias ocm4='LLM_HOST="192.168.68.60:8000" LLM_API_KEY="sk-omlx-AWo09ESaRLiA0xrN1Zf8mwW7" LLM_MODEL="Qwen3.8-Flash-Next-UD-IQ4_XS" opencode --standalone'
+alias ocm5='LLM_HOST="192.168.68.61:8000" LLM_API_KEY="sk-lm-CS3y0LRZ:Jn7YXjwMyVXDRKCFE5S8" LLM_MODEL="Qwen3.8-27B-MLX-8bit" opencode --standalone'
 
