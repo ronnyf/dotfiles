@@ -40,5 +40,30 @@ else
 fi
 alias chezmoi-clone-repos='bash ~/.dotfiles/.chezmoiscripts/run_once_before_install-external-repos.sh'
 alias ocm4='LLM_HOST="192.168.68.60:8000" LLM_API_KEY="sk-omlx-AWo09ESaRLiA0xrN1Zf8mwW7" LLM_MODEL="Qwen3.8-Flash-Next-UD-IQ4_XS" opencode --standalone'
-alias ocm5='LLM_HOST="192.168.68.61:8000" LLM_API_KEY="sk-lm-CS3y0LRZ:Jn7YXjwMyVXDRKCFE5S8" LLM_MODEL="Qwen3.8-27B-MLX-8bit" opencode --standalone'
+alias ocm5='LLM_HOST="192.168.68.61:8000" LLM_API_KEY="sk-lm-CS3y0LRZ:Jn7YXjwMyVXDRKCFE5S8" LLM_MODEL="Qwen3.8-27B-Q8_0" opencode --standalone'
+# ocm61: full opencode session on the M5 Mac (.61) — sessions/tools/files run THERE,
+# model = whatever omlx-cli last launched on .61. usage: ocm61 [directory-on-.61]
+ocm61() {
+  local host="M5-MacBookPro.local"
+  local url port pw
+  url=$(ssh -o BatchMode=yes "$host" 'oc=$(ls -dt "$HOME/.local/share/fnm/node-versions/"*/installation/bin/opencode 2>/dev/null | head -1); "$oc" service status 2>/dev/null' | grep -Eo 'https?://[^ ]+' | head -1)
+  if [[ -z "$url" ]]; then
+    print -u2 "ocm61: opencode service not running on $host (start it there: opencode service start)"
+    return 1
+  fi
+  port=${url##*:}
+  mkdir -p /tmp/opencode
+  ssh -O exit -o ControlPath=/tmp/opencode/cm-%C "$host" 2>/dev/null
+  if ! ssh -fN -o BatchMode=yes -o ControlMaster=auto -o ControlPath=/tmp/opencode/cm-%C -o ControlPersist=yes -o ExitOnForwardFailure=yes -L 14096:127.0.0.1:"$port" "$host"; then
+    print -u2 "ocm61: failed to open tunnel to $host:$port"
+    return 1
+  fi
+  sleep 0.5
+  pw=$(ssh -o BatchMode=yes "$host" 'grep -o "\"password\"[[:space:]]*:[[:space:]]*\"[^\"]*\"" ~/.config/opencode/service.json 2>/dev/null | sed -e "s/^\"password\"[[:space:]]*:[[:space:]]*\"//" -e "s/\"$//")
+  if [[ -z "$pw" ]]; then
+    print -u2 "ocm61: no service password found on $host (~/.config/opencode/service.json)"
+    return 1
+  fi
+  exec env OPENCODE_PASSWORD="$pw" opencode --server http://127.0.0.1:14096 "$@"
+}
 
