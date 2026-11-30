@@ -27,6 +27,7 @@ dot_config/opencode/node_modules
 dot_config/opencode/agents
 dot_config/opencode/commands
 dot_config/opencode/skills
+dot_config/opencode/opencode-serve-password.json
 # machine-local shell extras
 .zshrc.work
 .zshrc.home
