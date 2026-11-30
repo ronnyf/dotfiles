@@ -21,6 +21,8 @@ skills/
 tmux/
 zsh-plugins/
 # opencode artefacts not tracked by chezmoi
+# runtime-managed by omlx-cli / ocmodels; the .tmpl is a stale pre-omlx seed
+.config/opencode/opencode.json
 dot_config/opencode/opencode.json.bak
 dot_config/opencode/package-lock.json
 dot_config/opencode/node_modules

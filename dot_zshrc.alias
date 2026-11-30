@@ -61,6 +61,10 @@ alias ocm5='LLM_HOST="192.168.68.61:8000" LLM_API_KEY="sk-lm-CS3y0LRZ:Jn7YXjwMyV
 # shell's environment, so the LLM provider env (LLM_HOST / LLM_API_KEY /
 # LLM_MODEL) must be set there.
 #
+# Model catalog on the server box:
+#   ocmodels        sync the whole omlx catalog into opencode.json so
+#                   clients can pick any model with /models
+#
 # Client side (any machine with opencode):
 #   ocm [host[:port]|url] [opencode args...]
 #     ocm                   -> $OC_SERVER:$OC_SERVER_PORT
@@ -185,5 +189,122 @@ ocm() {
     esac
   fi
   exec opencode --server "$server" "$@"
+}
+
+# ocmodels: sync the full omlx model catalog into ~/.config/opencode/opencode.json
+#
+# omlx-cli launch opencode registers only the one model it prompts for; this
+# registers every chat model (llm + vlm, loaded or not) under the omlx
+# provider so an ocs server exposes the whole catalog and clients can pick
+# any of them with /models. Re-run after loading/unloading models in oMLX,
+# then ocs restart to make a running server re-read the config.
+# Replaces the whole provider.omlx block; the previous file is kept as .bak.
+ocmodels() {
+  command -v jq >/dev/null || { echo "ocmodels: jq not found in PATH" >&2; return 1; }
+  local settings host first port api_key base_url st health
+  settings="${OMLX_BASE_PATH:-$HOME/.omlx}/settings.json"
+  host="127.0.0.1" port=8000 api_key=""
+  if [[ -f "$settings" ]]; then
+    host="$(jq -r '.server.host // "127.0.0.1"' "$settings" 2>/dev/null)"
+    port="$(jq -r '.server.port // 8000' "$settings" 2>/dev/null)"
+    api_key="$(jq -r '.auth.api_key // ""' "$settings" 2>/dev/null)"
+  fi
+  first="${host%%,*}"
+  case "$first" in ""|0.0.0.0|::) first="127.0.0.1" ;; esac
+  base_url="http://${first}:${port}"
+
+  local -a curl_opts=(-sS -m 10)
+  [[ -n "$api_key" ]] && curl_opts+=(-H "Authorization: Bearer $api_key")
+  if ! st="$(curl "${curl_opts[@]}" "$base_url/v1/models/status" 2>/dev/null)" \
+     || ! jq -e '.models | type == "array"' >/dev/null <<<"$st"; then
+    echo "ocmodels: cannot read $base_url/v1/models/status — is the oMLX server running?" >&2
+    return 1
+  fi
+
+  # Same model metadata as omlx-cli writes for its single model, for every
+  # visible chat model: hidden and helper models stay out of the catalog.
+  local models
+  models="$(jq -c '
+    [ .models[]
+      | select((.is_hidden // false) | not)
+      | select((.is_helper // false) | not)
+      | select(.model_type == "llm" or .model_type == "vlm") ]
+    | sort_by(.id)
+    | map({ key: .id, value:
+        ( { name: .id,
+            modalities: {
+              input: (if .model_type == "vlm" then ["text", "image"] else ["text"] end),
+              output: ["text"]
+            }
+          }
+          + (if (.max_context_window // 0) > 0
+             then { limit: { context: .max_context_window,
+                             output: (.max_tokens // .max_context_window) } }
+             else {} end)
+          + (if .model_type == "vlm" then { attachment: true } else {} end)
+        ) }
+      )
+    | from_entries
+  ' <<<"$st")"
+  local count
+  count="$(jq 'length' <<<"$models")"
+  if (( count == 0 )); then
+    echo "ocmodels: no chat models on $base_url — load a model first." >&2
+    return 1
+  fi
+
+  # .model keeps its current value while it is still in the catalog; the
+  # server's loaded default (or the first model) takes over otherwise.
+  local default_model
+  health="$(curl -sS -m 5 "$base_url/health" 2>/dev/null)" || health='{}'
+  default_model="$(jq -rn \
+    --argjson m "$models" \
+    --arg d "$(jq -r '.default_model // ""' <<<"$health" 2>/dev/null)" '
+      ($m | keys_unsorted) as $ids
+      | if   ($ids | index($d)) then $d else $ids[0] end
+    ')"
+
+  local config_path="$HOME/.config/opencode/opencode.json"
+  local existing='{}'
+  if [[ -f "$config_path" ]]; then
+    if ! existing="$(jq -c '.' "$config_path" 2>/dev/null)"; then
+      echo "ocmodels: $config_path is not valid JSON — refusing to overwrite." >&2
+      return 1
+    fi
+  fi
+
+  local tmp
+  tmp="$(mktemp "${config_path}.XXXXXX")" || return 1
+  if ! jq \
+    --arg     url      "$base_url/v1" \
+    --arg     key      "$api_key" \
+    --arg     model    "omlx/$default_model" \
+    --argjson models   "$models" \
+    '
+      .provider = (.provider // {})
+      | .provider.omlx =
+          { npm: "@ai-sdk/openai-compatible",
+            name: "oMLX",
+            options: (if $key == "" then { baseURL: $url }
+                      else { baseURL: $url, apiKey: $key } end),
+            models: $models }
+      | ((.model // "") as $cur
+         | if ($cur | startswith("omlx/")) and ($models | has($cur[6:]))
+           then .model else $model end) as $keep
+      | .model = $keep
+    ' >"$tmp" <<<"$existing"; then
+    rm -f "$tmp"
+    echo "ocmodels: failed to update $config_path" >&2
+    return 1
+  fi
+  mkdir -p "${config_path:h}"
+  if [[ -f "$config_path" ]]; then
+    # a stale .bak symlink (old stow layout) would make cp fail
+    [[ -L "$config_path.bak" ]] && rm -f "$config_path.bak"
+    cp -p "$config_path" "$config_path.bak"
+  fi
+  mv "$tmp" "$config_path"
+  echo "ocmodels: registered $count models from $base_url in $config_path"
+  echo "ocmodels: default is $default_model; restart a running server with: ocs restart"
 }
 
