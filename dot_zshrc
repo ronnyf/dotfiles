@@ -27,6 +27,7 @@ fi
 
 # Alias stuff
 [[ ! -f "$HOME/.zshrc.alias" ]] || source "$HOME/.zshrc.alias"
+[[ ! -f "$HOME/.zshrc.opencode" ]] || source "$HOME/.zshrc.opencode"
 
 # key bindings
 bindkey "^[[1;3C" forward-word
