@@ -13,7 +13,8 @@ brew "uv"
 brew "tmux"
 brew "neovim"
 brew "git"
-brew "openssh"
+brew "cmake"
+brew "tree-sitter-cli"
 
 # Add additional formulae and casks as needed:
 # cask "ghostty"
