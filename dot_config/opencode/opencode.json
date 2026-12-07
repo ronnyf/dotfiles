@@ -1,0 +1,98 @@
+{
+  "provider": {
+    "omlx": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "oMLX",
+      "options": {
+        "baseURL": "http://{env:LLM_HOST}/v1",
+        "apiKey": "{env:LLM_API_KEY}"
+      },
+      "models": {
+        "Qwen3.8-27B-UD-Q8_K_XL": {
+          "name": "Qwen3.8-27B-UD-Q8_K_XL",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 262144,
+            "output": 32768
+          },
+          "attachment": true
+        },
+        "Qwen3.8-Flash-Next-UD-IQ4_XS": {
+          "name": "Qwen3.8-Flash-Next-UD-IQ4_XS",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 262144,
+            "output": 32768
+          },
+          "attachment": true
+        },
+        "Qwen4-35B-A3B-UD-Q8_K_XL": {
+          "name": "Qwen4-35B-A3B-UD-Q8_K_XL",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 32768
+          },
+          "attachment": true
+        },
+        "mlx-community--Nemotron-3-Super-120B-A12B-MLX-6bit": {
+          "name": "mlx-community--Nemotron-3-Super-120B-A12B-MLX-6bit",
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 262144,
+            "output": 32768
+          }
+        },
+        "mlx-community--gemma-4-31b-bf16": {
+          "name": "mlx-community--gemma-4-31b-bf16",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 262144,
+            "output": 32768
+          },
+          "attachment": true
+        }
+      }
+    }
+  },
+  "model": "omlx/Qwen3.8-27B-UD-Q8_K_XL"
+}
