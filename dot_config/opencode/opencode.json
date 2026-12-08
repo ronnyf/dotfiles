@@ -94,5 +94,15 @@
       }
     }
   },
-  "model": "omlx/Qwen3.8-27B-UD-Q8_K_XL"
+  "model": "omlx/Qwen3.8-27B-UD-Q8_K_XL",
+  "mcp": {
+    "solidcraft": {
+      "command": [
+        "/home/ronny/.local/bin/solidcraft-cli",
+        "mcp"
+      ],
+      "enabled": true,
+      "type": "local"
+    }
+  }
 }
