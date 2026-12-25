@@ -24,6 +24,8 @@ chezmoi add ~/.zshrc
 chezmoi-clone-repos
 ```
 
+The `~/.pi/agent` files are templates and pi rewrites them. Don't `chezmoi add` them (that would commit the API key to this public repo); copy changes with `chezmoi merge <file>`.
+
 ## Architecture
 
 Chezmoi-managed dotfiles. Source dir: `~/.dotfiles` (this repo).
@@ -37,6 +39,7 @@ Chezmoi copies tracked files to `$HOME` as real files (no symlinks for config).
 | `dot_zshrc.alias` | `~/.zshrc.alias` | all |
 | `dot_zsh_plugins.txt` | `~/.zsh_plugins.txt` | all |
 | `dot_config/` | `~/.config/` | all (some entries macOS-only) |
+| `dot_pi/agent/` | `~/.pi/agent/` (`settings.json`, `models.json`; API key from chezmoi data `piApiKey`) | all |
 | `private_Library/` | `~/Library/` | macOS only |
 | `.chezmoiremove` | removes a stale `~/.claude/skills` symlink (skipped if it is a real dir) | all |
 

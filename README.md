@@ -21,7 +21,7 @@ git clone git@github.com:ronnyf/dotfiles.git ~/.dotfiles
 chezmoi apply --source ~/.dotfiles
 ```
 
-On first apply chezmoi will ask: **Machine name?** — enter something short like `work-mbp`, `home-air`, or `mini`. This sets the hostname via `scutil`.
+On first apply chezmoi will ask: **Machine name?** — enter something short like `work-mbp`, `home-air`, or `mini`. This sets the hostname via `scutil`. It also asks for the **Pi LLM server API key**, stored only in `~/.config/chezmoi/chezmoi.toml`. Already-set-up machines need `chezmoi init` once to be asked.
 
 After apply, open a new tmux session and press **`Ctrl-S I`** (prefix + I) once to let TPM install the tmux plugins.
 

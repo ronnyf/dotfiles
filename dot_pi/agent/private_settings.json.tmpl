@@ -1,0 +1,193 @@
+{
+  "defaultProvider": "omlx",
+  "defaultModel": "Ternary-Bonsai-27B-mlx-2bit",
+  "lastChangelogVersion": "1.10.0",
+  "packages": [
+    "npm:pi-localllm-provider"
+  ],
+  "localllm": {
+    "servers": [
+      {
+        "id": "iw0gqt",
+        "name": "oMLX-M4",
+        "baseUrl": "http://192.168.68.60:8000/v1",
+        "apiKey": {{ .piApiKey | toJson }},
+        "apiType": "omlx",
+        "models": [
+          {
+            "id": "Inkling-2-Mini-UD-Q8_K_XL",
+            "name": "Inkling-2-Mini-UD-Q8_K_XL",
+            "contextWindow": 1048576,
+            "maxTokens": 32768,
+            "reasoning": false,
+            "input": [
+              "text",
+              "image"
+            ],
+            "loaded": false,
+            "sizeBytes": 23509258656
+          }
+        ]
+      },
+      {
+        "id": "9z9ywz",
+        "name": "oMLX-M5",
+        "baseUrl": "http://192.168.68.61:8000/v1",
+        "apiKey": {{ .piApiKey | toJson }},
+        "apiType": "omlx",
+        "models": [
+          {
+            "id": "Dagger-Qwen3.6-27B-MLX",
+            "name": "Dagger-Qwen3.6-27B-MLX",
+            "contextWindow": 262144,
+            "maxTokens": 32768,
+            "reasoning": true,
+            "input": [
+              "text"
+            ],
+            "loaded": false,
+            "sizeBytes": 22949201075
+          },
+          {
+            "id": "Inkling-2-Mini-UD-Q8_K_XL",
+            "name": "Inkling-2-Mini-UD-Q8_K_XL",
+            "contextWindow": 1048576,
+            "maxTokens": 32768,
+            "reasoning": false,
+            "input": [
+              "text",
+              "image"
+            ],
+            "loaded": false,
+            "sizeBytes": 23509258656
+          },
+          {
+            "id": "Muse-Glimmer-1.5-30B-Q8_0",
+            "name": "Muse-Glimmer-1.5-30B-Q8_0",
+            "contextWindow": 1048576,
+            "maxTokens": 32768,
+            "reasoning": true,
+            "input": [
+              "text"
+            ],
+            "loaded": false,
+            "sizeBytes": 33465769056
+          },
+          {
+            "id": "Nail-Qwen3.6-35B-A3B-MLX",
+            "name": "Nail-Qwen3.6-35B-A3B-MLX",
+            "contextWindow": 262144,
+            "maxTokens": 32768,
+            "reasoning": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "loaded": false,
+            "sizeBytes": 22716742769
+          },
+          {
+            "id": "Qwen3.8-27B-Q8_0",
+            "name": "Qwen3.8-27B-Q8_0",
+            "contextWindow": 262144,
+            "maxTokens": 32768,
+            "reasoning": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "loaded": false,
+            "sizeBytes": 29978232480
+          },
+          {
+            "id": "Qwen3.8-27B-UD-Q8_K_XL",
+            "name": "Qwen3.8-27B-UD-Q8_K_XL",
+            "contextWindow": 262144,
+            "maxTokens": 32768,
+            "reasoning": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "loaded": false,
+            "sizeBytes": 32389138112
+          },
+          {
+            "id": "Qwen4-35B-A3B-UD-Q8_K_XL",
+            "name": "Qwen4-35B-A3B-UD-Q8_K_XL",
+            "contextWindow": 1048576,
+            "maxTokens": 32768,
+            "reasoning": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "loaded": false,
+            "sizeBytes": 63193479712
+          },
+          {
+            "id": "RadixArk--Qwen4-35B-A3B-Dflash2",
+            "name": "RadixArk--Qwen4-35B-A3B-Dflash2",
+            "contextWindow": 1048576,
+            "maxTokens": 32768,
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "loaded": false,
+            "sizeBytes": 829842669
+          },
+          {
+            "id": "gemma-4-31B-it-MLX-8bit",
+            "name": "gemma-4-31B-it-MLX-8bit",
+            "contextWindow": 262144,
+            "maxTokens": 32768,
+            "reasoning": false,
+            "input": [
+              "text",
+              "image"
+            ],
+            "loaded": false,
+            "sizeBytes": 35451276515
+          },
+          {
+            "id": "incoai--Inkling-2-Mini-DFlash2",
+            "name": "incoai--Inkling-2-Mini-DFlash2",
+            "contextWindow": 1048576,
+            "maxTokens": 32768,
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "loaded": false,
+            "sizeBytes": 1039474396
+          },
+          {
+            "id": "incoai--Qwen3.8-27B-DFlash2",
+            "name": "incoai--Qwen3.8-27B-DFlash2",
+            "contextWindow": 262144,
+            "maxTokens": 32768,
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "loaded": false,
+            "sizeBytes": 4041258790
+          },
+          {
+            "id": "meta-models--Muse-Glimmer-1.5-30B-assistant",
+            "name": "meta-models--Muse-Glimmer-1.5-30B-assistant",
+            "contextWindow": 1048576,
+            "maxTokens": 32768,
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "loaded": false,
+            "sizeBytes": 5821544845
+          }
+        ]
+      }
+    ]
+  }
+}

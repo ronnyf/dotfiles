@@ -1,5 +1,7 @@
 {{- $machineName := promptStringOnce . "machineName" "Machine name" .chezmoi.hostname -}}
+{{- $piApiKey := promptStringOnce . "piApiKey" "Pi LLM server API key" -}}
 sourceDir = "{{ .chezmoi.homeDir }}/.dotfiles"
 
 [data]
     machineName = {{ $machineName | quote }}
+    piApiKey = {{ $piApiKey | quote }}
