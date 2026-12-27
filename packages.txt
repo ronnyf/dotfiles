@@ -12,5 +12,6 @@ pyenv
 uv
 tmux
 neovim
+tree-sitter-cli
 git
 openssh
