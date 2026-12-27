@@ -2,6 +2,8 @@ README.md
 AGENTS.md
 CONTEXT.md
 docs/
+# repo-only manual scripts (run from ~/.dotfiles/scripts/, not deployed)
+scripts/
 Brewfile
 packages.txt
 dotfiles.py
