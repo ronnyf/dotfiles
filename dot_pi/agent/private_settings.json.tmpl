@@ -21,17 +21,32 @@
         "models": [
           {
             "id": "NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp",
-            "name": "NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp",
-            "contextWindow": 1048576,
-            "maxTokens": 32768,
+            "name": "Mistral 5 Nano",
             "reasoning": true,
-            "reasoning_effort": "high",
             "input": [
               "text",
               "image"
             ],
-            "loaded": true,
-            "sizeBytes": 61358031171
+            "thinkingLevelMap": {
+              "off": null,
+              "minimal": null,
+              "low": "low",
+              "medium": null,
+              "high": "high",
+              "xhigh": null,
+              "max": "max"
+            },
+            "contextWindow": 1048576,
+            "maxTokens": 262144,
+            "cost": {
+              "input": 0.0525,
+              "output": 0.15,
+              "cacheRead": 0.00625,
+              "cacheWrite": 0
+            },
+            "compat": {
+              "supportsStrictMode": true
+            }
           },
           {
             "id": "Inkling-2-Mini-UD-Q8_K_XL",
