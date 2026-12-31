@@ -85,3 +85,5 @@ eval "$(starship init zsh)"
 
 # claude specific
 [[ ! -f ~/.zshrc.claude ]] || source ~/.zshrc.claude
+[[ ! -f "$HOME/.local/bin/agentaskpass" ]] || export SUDO_ASKPASS='$HOME/.local/bin/agentaskpass'
+
