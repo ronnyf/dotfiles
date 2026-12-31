@@ -11,3 +11,8 @@ omz_themes/
 skills/
 tmux/
 zsh-plugins/
+
+# agentaskpass skill is managed (not all skills)
+!dot_agents/skills/
+!dot_agents/skills/sudo-askpass/
+!dot_agents/skills/sudo-askpass/SKILL.md
